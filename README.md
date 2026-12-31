@@ -9,7 +9,7 @@
 | بک‌اند | Go (net/http + html/template) + pgx | یک باینری واحد، بدون Node و بدون فریمورک سنگین |
 | فرانت‌اند | htmx 4 + hyperstackhtmx 1.7.0 | فایل‌ها pin و vendor شده‌اند (`web/static/vendor/`) |
 | دیتابیس | Postgres (پروژه جدید Supabase) | فقط بک‌اند به دیتابیس وصل می‌شود؛ مرورگر supabase-js ندارد |
-| میزبانی | Docker + Cloudflare Tunnel | Cloudflare برای دامنه، TLS، CDN و WAF |
+| میزبانی | GitHub Pages با GitHub Actions | آدرس `https://tekia-hub.github.io/soodabuff/`؛ سرور Go با Docker + Cloudflare Tunnel هم گزینه است |
 
 نکته‌ها:
 
@@ -49,6 +49,18 @@ Migrationها هنگام بالا آمدن سرور به‌صورت خودکار
 - `waitlist` هیچ policyی برای anon/authenticated ندارد و فقط بک‌اند به آن دسترسی دارد.
 - برای `alerts`، `watchlist_items` و `saved_filters` اگر Supabase Auth موجود باشد، policy مالکیت با `auth.uid() = user_id` ساخته می‌شود. بک‌اند با نقش `postgres` وصل می‌شود و `user_id` را از session سمت سرور می‌گذارد.
 
+## GitHub Pages
+
+ورک‌فلو `.github/workflows/pages.yml` با هر push به `main` این کارها را انجام می‌دهد: `go vet`، `go build`، ساخت سایت استاتیک با `cmd/sooda-export` و انتشار روی GitHub Pages.
+
+**محدودیت مهم:** GitHub Pages فقط فایل استاتیک سرو می‌کند. سرور Go و Postgres (Supabase) روی GitHub Pages اجرا نمی‌شوند. بنابراین در نسخه Pages فرم لیست انتظار فقط یک پیام نشان می‌دهد و ایمیل جایی ذخیره نمی‌شود. برای فعال شدن ثبت‌نام یکی از این دو لازم است: اتصال Supabase به‌صورت REST از مرورگر (با کلید anon و RLS) یا اجرای سرور Go روی یک سرور دیگر.
+
+ساخت دستی:
+
+```bash
+go run ./cmd/sooda-export -out dist -base /soodabuff
+```
+
 ## وضعیت
 
 انجام‌شده:
@@ -64,7 +76,7 @@ Migrationها هنگام بالا آمدن سرور به‌صورت خودکار
 3. انتقال هشدارها، واچ‌لیست و فیلترهای ذخیره‌شده با htmx
 4. تابع تلگرام با احراز هویت سمت سرور
 5. انتقال دیده‌بان و آزمایشگاه آپشن
-6. دیپلوی با Docker و Cloudflare Tunnel
+6. دیپلوی: صفحه استاتیک روی GitHub Pages انجام شد؛ اتصال دیتابیس برای لیست انتظار در نسخه Pages هنوز لازم است
 
 ## دیپلوی (پیش‌نویس)
 

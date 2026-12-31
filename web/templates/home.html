@@ -7,20 +7,20 @@
   <title>{{.Title}}</title>
   <meta name="description" content="سودا — دیده‌بان و تحلیل شفاف بازار سرمایه ایران: چارت، زنجیره آپشن، فیلترساز و هشدار قیمتی.">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
-  <script src="/static/js/theme-init.js"></script>
-  <link rel="stylesheet" href="/static/css/app.css">
-  <script src="/static/vendor/htmx.min.js" defer></script>
-  <script src="/static/vendor/hyperstack/htmx-vibe.js" defer></script>
-  <script src="/static/js/theme.js" defer></script>
-  <script src="/static/js/ui.js" defer></script>
+  <link rel="icon" type="image/svg+xml" href="{{.Base}}/static/favicon.svg">
+  <script src="{{.Base}}/static/js/theme-init.js"></script>
+  <link rel="stylesheet" href="{{.Base}}/static/css/app.css">
+  <script src="{{.Base}}/static/vendor/htmx.min.js" defer></script>
+  <script src="{{.Base}}/static/vendor/hyperstack/htmx-vibe.js" defer></script>
+  <script src="{{.Base}}/static/js/theme.js" defer></script>
+  <script src="{{.Base}}/static/js/ui.js" defer></script>
 </head>
 <body>
 
 <header class="wrap nav-shell">
   <nav class="glass navbar" aria-label="ناوبری اصلی">
-    <a href="/" class="brand">
-      <span class="brand-mark"><img src="/static/favicon.svg" alt="" width="36" height="36"></span>
+    <a href="{{.Base}}/" class="brand">
+      <span class="brand-mark"><img src="{{.Base}}/static/favicon.svg" alt="" width="36" height="36"></span>
       <span>سودا</span>
     </a>
     <ul class="nav-links">

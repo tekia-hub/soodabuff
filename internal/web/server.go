@@ -37,17 +37,21 @@ type Server struct {
 }
 
 // HomeData is the view model of the landing page.
+// Base is a URL prefix without trailing slash (empty when served at the root).
 type HomeData struct {
 	Title    string
+	Base     string
 	Waitlist WaitlistView
 }
 
 // WaitlistView is the view model of the waitlist form fragment.
 type WaitlistView struct {
+	Base      string
 	Email     string
 	Message   string
 	Status    string
 	CountText string
+	Static    bool
 }
 
 // New loads the embedded templates and registers the routes.
@@ -201,6 +205,7 @@ func (s *Server) waitlistInsert(ctx context.Context, email string) (bool, error)
 	return tag.RowsAffected() == 1, nil
 }
 
+// Render writes one named template. Used by both the server and the static export.
 func (s *Server) render(w http.ResponseWriter, status int, name string, data any) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-store")

@@ -1,5 +1,10 @@
 {{define "waitlist_form"}}
-<form id="waitlist-form" class="wl-form" hx-post="/waitlist" hx-target="#waitlist-form" hx-swap="outerHTML">
+{{if .Static}}
+<div class="wl-form">
+  <div id="waitlist-status" class="wl-note" role="status">ثبت‌نام در لیست انتظار به‌زودی و پس از اتصال دیتابیس فعال می‌شود.</div>
+</div>
+{{else}}
+<form id="waitlist-form" class="wl-form" hx-post="{{.Base}}/waitlist" hx-target="#waitlist-form" hx-swap="outerHTML">
   <div id="waitlist-form-wrap" class="wl-wrap">
     <div class="wl-row">
       <label class="sr-only" for="waitlist-email">ایمیل شما</label>
@@ -11,4 +16,5 @@
     <div id="waitlist-count" class="wl-count">{{.CountText}}</div>
   </div>
 </form>
+{{end}}
 {{end}}
