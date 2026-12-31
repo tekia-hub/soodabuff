@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="glowLeft" cx="38%" cy="58%" r="42%">
+      <stop offset="0%" stop-color="#22e6c8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#22e6c8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRight" cx="64%" cy="48%" r="44%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.42"/>
+      <stop offset="60%" stop-color="#fde68a" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tealBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2ef2d6"/>
+      <stop offset="55%" stop-color="#12b8a0"/>
+      <stop offset="100%" stop-color="#0a8a7a"/>
+    </linearGradient>
+    <linearGradient id="navyBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2b3b55"/>
+      <stop offset="50%" stop-color="#1c2638"/>
+      <stop offset="100%" stop-color="#121929"/>
+    </linearGradient>
+    <linearGradient id="glassRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#e2f3f5" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <circle cx="44" cy="74" r="42" fill="url(#glowLeft)"/>
+  <circle cx="82" cy="62" r="44" fill="url(#glowRight)"/>
+  <g filter="url(#softGlow)">
+    <line x1="44" y1="28" x2="44" y2="38" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="44" y1="88" x2="44" y2="104" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="44" y1="28" x2="44" y2="104" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+    <rect x="29" y="36" width="30" height="54" rx="13" fill="#ffffff" fill-opacity="0.22" stroke="url(#glassRim)" stroke-width="4.5"/>
+    <rect x="33" y="40" width="22" height="46" rx="9" fill="url(#tealBody)"/>
+    <rect x="33" y="40" width="22" height="22" rx="8" fill="url(#gloss)"/>
+    <path d="M36 43 Q44 40 52 43" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  </g>
+  <g filter="url(#softGlow)">
+    <line x1="82" y1="12" x2="82" y2="22" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="82" y1="92" x2="82" y2="114" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="82" y1="12" x2="82" y2="114" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+    <rect x="66" y="20" width="32" height="76" rx="14" fill="#ffffff" fill-opacity="0.24" stroke="url(#glassRim)" stroke-width="4.8"/>
+    <rect x="70" y="24" width="24" height="68" rx="10" fill="url(#navyBody)"/>
+    <rect x="70" y="24" width="24" height="30" rx="9" fill="url(#gloss)"/>
+    <path d="M73.5 27.5 Q82 24.5 90.5 27.5" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+  </g>
+</svg>

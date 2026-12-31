@@ -1,0 +1,14 @@
+{{define "waitlist_form"}}
+<form id="waitlist-form" class="wl-form" hx-post="/waitlist" hx-target="#waitlist-form" hx-swap="outerHTML">
+  <div id="waitlist-form-wrap" class="wl-wrap">
+    <div class="wl-row">
+      <label class="sr-only" for="waitlist-email">ایمیل شما</label>
+      <input id="waitlist-email" type="email" name="email" value="{{.Email}}" required maxlength="254"
+             placeholder="ایمیل شما" autocomplete="email" dir="ltr">
+      <button type="submit" class="btn btn-primary" hx-vibe="ripple">ثبت‌نام</button>
+    </div>
+    <div id="waitlist-status" class="wl-status{{if .Status}} {{.Status}}{{end}}" role="status" aria-live="polite">{{.Message}}</div>
+    <div id="waitlist-count" class="wl-count">{{.CountText}}</div>
+  </div>
+</form>
+{{end}}
