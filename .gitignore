@@ -1,0 +1,9 @@
+.env
+.env.local
+.env.*.local
+*.exe
+*.log
+/tmp/
+.DS_Store
+Thumbs.db
+node_modules/

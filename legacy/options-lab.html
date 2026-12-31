@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آزمایشگاه استراتژی آپشن — سودا</title>
+<script src="config.js"></script>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-a:#8de2d8; --bg-b:#dbe7e9; --bg-c:#e8dfc9;
+  --ink:#14304d; --ink-soft:#425e78;
+  --teal:#14b8a6; --mint:#2dd4bf; --navy:#1b365d;
+  --glass-a:0.12; --glass-b:0.05;
+  --glass-blur:10px; --glass-sat:185%;
+  --shadow-soft:0 22px 48px -16px rgba(18,43,70,.16);
+  --pos:#0d9488; --neg:#dc2626;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  color:var(--ink); min-height:100vh; overflow-x:hidden;
+  background:
+    radial-gradient(900px 520px at 8% 8%, rgba(141,226,216,.85), transparent 60%),
+    radial-gradient(760px 460px at 92% 12%, rgba(168,216,255,.55), transparent 62%),
+    radial-gradient(700px 520px at 50% 88%, rgba(232,223,201,.85), transparent 65%),
+    linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 48%,var(--bg-c) 100%);
+  background-attachment:fixed;
+}
+.glass{
+  position:relative;
+  background:linear-gradient(135deg,rgba(255,255,255,calc(var(--glass-a) + .04)) 0%,rgba(235,246,248,var(--glass-b)) 48%,rgba(255,255,255,var(--glass-a)) 100%);
+  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(105%);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(105%);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.85),inset 0 -1px 2px rgba(255,255,255,.35),inset 0 0 24px rgba(255,255,255,.14),var(--shadow-soft);
+  overflow:hidden;
+}
+.glass::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;
+  background:linear-gradient(125deg,rgba(255,138,101,.75) 0%,rgba(255,255,255,.95) 15%,rgba(77,208,225,.82) 34%,rgba(255,255,255,.45) 54%,rgba(100,181,246,.85) 76%,rgba(186,104,200,.65) 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3;
+}
+.glass::after{
+  content:"";position:absolute;inset:2px;border-radius:inherit;
+  background:radial-gradient(circle at 10% 8%, rgba(255,255,255,.68) 0%, transparent 22%),radial-gradient(circle at 90% 10%, rgba(255,255,255,.45) 0%, transparent 20%);
+  pointer-events:none;z-index:2;
+}
+.glass-content{position:relative;z-index:4}
+.wrap{width:min(1360px,95vw);margin-inline:auto}
+a{color:inherit}
+
+.nav-shell{position:sticky;top:12px;z-index:50;margin-top:12px}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 18px;border-radius:999px;}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.1rem;text-decoration:none;}
+.brand-mark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.45);box-shadow:inset 0 1px 1px rgba(255,255,255,.85),0 6px 14px -6px rgba(20,184,166,.45);overflow:hidden}
+.nav-links{display:flex;gap:20px;list-style:none;font-size:.92rem;font-weight:500;color:var(--ink-soft)}
+.nav-links a{text-decoration:none}
+.nav-links a.active{color:var(--ink);font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 18px;border-radius:999px;font-family:inherit;font-weight:700;font-size:.86rem;text-decoration:none;cursor:pointer;border:0;transition:.18s}
+.btn-primary{color:#fff;background:linear-gradient(135deg,#0f766e,#14b8a6 55%,#0ea5e9);box-shadow:0 10px 22px -10px rgba(15,118,110,.65),inset 0 1px 1px rgba(255,255,255,.45)}
+.btn-glass{color:var(--ink);background:rgba(255,255,255,.25);backdrop-filter:blur(8px);box-shadow:inset 0 1px 1px rgba(255,255,255,.8)}
+
+.page-head{padding:28px 0 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.page-head h1{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;letter-spacing:-.02em}
+.page-head p{color:var(--ink-soft);font-size:.92rem;margin-top:6px}
+
+.lab-grid{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start;padding-bottom:40px}
+
+/* پنل ورودی‌ها */
+.panel{border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.panel h2{font-size:1.05rem;font-weight:900;margin-bottom:4px}
+.strategy-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.strat-btn{
+  padding:10px 8px;border-radius:16px;border:0;font-family:inherit;font-size:.82rem;font-weight:700;
+  cursor:pointer;background:rgba(255,255,255,.22);color:var(--ink-soft);transition:.18s;text-align:center;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.6);
+}
+.strat-btn.active{background:var(--ink);color:#fff;box-shadow:0 8px 18px -8px rgba(20,48,77,.45)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.8rem;font-weight:700;color:var(--ink-soft);display:flex;justify-content:space-between}
+.field input,.field select{
+  font-family:inherit;font-size:.9rem;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.8);
+  background:rgba(255,255,255,.45);color:var(--ink);outline:none;width:100%;
+}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* خروجی‌ها */
+.results-col{display:flex;flex-direction:column;gap:18px}
+.chart-card{border-radius:28px;padding:20px}
+.chart-card h3{font-size:.95rem;font-weight:800;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.chart-wrap{border-radius:18px;background:rgba(255,255,255,.22);padding:10px;overflow:hidden}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-radius:28px;padding:18px}
+.metric{background:rgba(255,255,255,.32);border-radius:16px;padding:10px 12px;text-align:center;box-shadow:inset 0 1px 1px rgba(255,255,255,.7)}
+.metric small{display:block;font-size:.72rem;color:var(--ink-soft);margin-bottom:4px}
+.metric b{font-size:.95rem;font-weight:800}
+.pos{color:var(--pos);font-weight:700}
+.neg{color:var(--neg);font-weight:700}
+
+.legs-list{display:flex;flex-direction:column;gap:8px}
+.leg-item{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.28);
+  font-size:.82rem;box-shadow:inset 0 1px 1px rgba(255,255,255,.6);
+}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:700}
+.pill-buy{background:rgba(20,184,166,.2);color:#0f766e}
+.pill-sell{background:rgba(220,38,38,.16);color:#b91c1c}
+
+.footer{padding:20px 0 36px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.84rem;color:var(--ink-soft)}
+@media(max-width:960px){
+  .lab-grid{grid-template-columns:1fr}
+  .metrics-grid{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap nav-shell">
+  <nav class="glass navbar">
+    <a href="./index.html" class="brand">
+      <span class="brand-mark"><img src="./favicon.svg" alt="سودا" style="width:100%;height:100%;object-fit:contain;padding:2px;"></span>
+      <span>سودا</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="./index.html">خانه</a></li>
+      <li><a href="./dideban.html">دیده‌بان</a></li>
+      <li><a href="./options-lab.html" class="active">آزمایشگاه آپشن</a></li>
+      <li><a href="./index.html#pricing">تعرفه‌ها</a></li>
+    </ul>
+    <a href="./index.html#waitlist" class="btn btn-primary">شروع رایگان</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="page-head">
+    <div>
+      <h1>آزمایشگاه استراتژی آپشن</h1>
+      <p>ساخت استراتژی، قیمت‌گذاری بلک-شولز، یونانی‌ها و نمودار سود/زیان در سررسید</p>
+    </div>
+  </section>
+
+  <div class="lab-grid">
+    <!-- پنل ورودی -->
+    <aside class="glass panel">
+      <div class="glass-content" style="display:flex;flex-direction:column;gap:14px;">
+        <h2>پارامترها و استراتژی</h2>
+
+        <div class="strategy-grid" id="strategyButtons">
+          <button class="strat-btn active" data-strat="long_call">خرید کال</button>
+          <button class="strat-btn" data-strat="long_put">خرید پوت</button>
+          <button class="strat-btn" data-strat="bull_spread">اسپرد صعودی</button>
+          <button class="strat-btn" data-strat="straddle">استرادل</button>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>قیمت دارایی پایه (S) <span id="spotVal"></span></label>
+            <input id="spotInput" type="number" value="6400" min="1" step="10">
+          </div>
+          <div class="field">
+            <label>قیمت اعمال (K)</label>
+            <input id="strikeInput" type="number" value="6400" min="1" step="10">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>روز تا سررسید (DTE)</label>
+            <input id="dteInput" type="number" value="35" min="1" max="365">
+          </div>
+          <div class="field">
+            <label>نوسان ضمنی IV (%)</label>
+            <input id="ivInput" type="number" value="45" min="5" max="200" step="1">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>نرخ بهره بی‌خطر r (%)</label>
+            <input id="rateInput" type="number" value="20" min="0" max="100" step="1">
+          </div>
+          <div class="field">
+            <label>ضریب قرارداد</label>
+            <input id="multInput" type="number" value="1000" min="1" step="100">
+          </div>
+        </div>
+
+        <div class="legs-list" id="legsList"></div>
+      </div>
+    </aside>
+
+    <!-- خروجی‌ها -->
+    <div class="results-col">
+      <section class="glass chart-card">
+        <div class="glass-content">
+          <h3>
+            <span>نمودار سود و زیان در سررسید (Payoff)</span>
+            <span id="breakevenLabel" style="font-size:.8rem;color:var(--ink-soft)"></span>
+          </h3>
+          <div class="chart-wrap" id="payoffChartWrap"></div>
+        </div>
+      </section>
+
+      <section class="glass metrics-grid" id="metricsGrid"></section>
+
+      <section class="glass chart-card">
+        <div class="glass-content">
+          <h3><span>خلاصه پوزیشن‌ها و قیمت تئوریک</span></h3>
+          <div class="legs-list" id="legsPricing"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div>© ۱۴۰۵ سودا — آزمایشگاه استراتژی آپشن (روز ۴)</div>
+    <div>مدل‌سازی بر پایه Black-Scholes؛ اعداد نمایشی و آموزشی هستند.</div>
+  </footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = (v, d=0) => Number(v).toLocaleString('fa-IR', {maximumFractionDigits:d});
+
+/* توابع ریاضی بلک-شولز */
+function normCdf(x){
+  const t = 1 / (1 + 0.2316419 * Math.abs(x));
+  const d = 0.3989423 * Math.exp(-x * x / 2);
+  let prob = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+  return x > 0 ? 1 - prob : prob;
+}
+function normPdf(x){ return 0.3989423 * Math.exp(-x * x / 2); }
+
+function bsPriceAndGreeks(type, S, K, T, r, sigma){
+  if (T <= 0 || sigma <= 0){
+    const intrinsic = type === 'call' ? Math.max(0, S - K) : Math.max(0, K - S);
+    return { price: intrinsic, delta: type==='call' ? (S>K?1:0) : (S<K?-1:0), gamma:0, theta:0, vega:0 };
+  }
+  const sqrtT = Math.sqrt(T);
+  const d1 = (Math.log(S / K) + (r + 0.5 * sigma * sigma) * T) / (sigma * sqrtT);
+  const d2 = d1 - sigma * sqrtT;
+  const Nd1 = normCdf(d1), Nd2 = normCdf(d2);
+  const discK = K * Math.exp(-r * T);
+  const pdfD1 = normPdf(d1);
+
+  let price, delta, theta;
+  if (type === 'call'){
+    price = S * Nd1 - discK * Nd2;
+    delta = Nd1;
+    theta = (-S * pdfD1 * sigma / (2 * sqrtT) - r * discK * Nd2) / 365;
+  } else {
+    price = discK * (1 - Nd2) - S * (1 - Nd1);
+    delta = Nd1 - 1;
+    theta = (-S * pdfD1 * sigma / (2 * sqrtT) + r * discK * (1 - Nd2)) / 365;
+  }
+  const gamma = pdfD1 / (S * sigma * sqrtT);
+  const vega = S * pdfD1 * sqrtT / 100;
+  return { price: Math.max(price, 0), delta, gamma, theta, vega };
+}
+
+let currentStrategy = 'long_call';
+
+function getStrategyLegs(strat, K){
+  if (strat === 'long_call') return [{ type:'call', action:1, qty:1, strike:K }];
+  if (strat === 'long_put') return [{ type:'put', action:1, qty:1, strike:K }];
+  if (strat === 'bull_spread') return [
+    { type:'call', action:1, qty:1, strike:K },
+    { type:'call', action:-1, qty:1, strike:Math.round(K * 1.05) }
+  ];
+  if (strat === 'straddle') return [
+    { type:'call', action:1, qty:1, strike:K },
+    { type:'put', action:1, qty:1, strike:K }
+  ];
+  return [];
+}
+
+function recalc(){
+  const S = parseFloat($('spotInput').value) || 6400;
+  const K = parseFloat($('strikeInput').value) || 6400;
+  const dte = parseFloat($('dteInput').value) || 35;
+  const iv = (parseFloat($('ivInput').value) || 45) / 100;
+  const r = (parseFloat($('rateInput').value) || 20) / 100;
+  const mult = parseFloat($('multInput').value) || 1000;
+  const T = dte / 365;
+
+  $('spotVal').textContent = fmt(S);
+
+  const rawLegs = getStrategyLegs(currentStrategy, K);
+  const legs = rawLegs.map(l => {
+    const g = bsPriceAndGreeks(l.type, S, l.strike, T, r, iv);
+    return { ...l, ...g };
+  });
+
+  /* نمایش پوزیشن‌ها و قیمت تئوریک */
+  $('legsList').innerHTML = legs.map(l => `
+    <div class="leg-item">
+      <span><span class="pill ${l.action===1?'pill-buy':'pill-sell'}">${l.action===1?'خرید':'فروش'}</span>
+        ${l.type==='call'?'کال':'پوت'} • اعمال ${fmt(l.strike)}</span>
+      <b>${fmt(l.price)}</b>
+    </div>
+  `).join('');
+
+  $('legsPricing').innerHTML = legs.map(l => `
+    <div class="leg-item">
+      <span>${l.action===1?'+':'-'} ${l.qty} ${l.type==='call'?'Call':'Put'} @ ${fmt(l.strike)}</span>
+      <span>قیمت تئوریک: <b>${fmt(l.price,1)}</b> • Delta: <b>${(l.delta*l.action).toFixed(2)}</b></span>
+    </div>
+  `).join('');
+
+  /* یونانی‌های کل پوزیشن */
+  const net = legs.reduce((acc, l) => {
+    const m = l.action * l.qty;
+    acc.cost += m * l.price;
+    acc.delta += m * l.delta;
+    acc.gamma += m * l.gamma;
+    acc.theta += m * l.theta;
+    acc.vega += m * l.vega;
+    return acc;
+  }, { cost:0, delta:0, gamma:0, theta:0, vega:0 });
+
+  /* محاسبه سود/زیان در سررسید */
+  const minS = Math.max(1, S * 0.65);
+  const maxS = S * 1.35;
+  const steps = 80;
+  const points = [];
+  let maxProfit = -Infinity, maxLoss = Infinity, breakevens = [];
+
+  let prevPL = null, prevPrice = null;
+  for (let i=0; i<=steps; i++){
+    const ST = minS + (maxS - minS) * (i / steps);
+    let pl = 0;
+    legs.forEach(l => {
+      const intrinsic = l.type === 'call' ? Math.max(0, ST - l.strike) : Math.max(0, l.strike - ST);
+      pl += l.action * l.qty * (intrinsic - l.price);
+    });
+    const plScaled = pl * mult;
+    points.push({ ST, pl: plScaled });
+    if (plScaled > maxProfit) maxProfit = plScaled;
+    if (plScaled < maxLoss) maxLoss = plScaled;
+
+    if (prevPL !== null && ((prevPL < 0 && plScaled >= 0) || (prevPL > 0 && plScaled <= 0))){
+      const be = prevPrice + (ST - prevPrice) * Math.abs(prevPL) / (Math.abs(prevPL) + Math.abs(plScaled));
+      breakevens.push(be);
+    }
+    prevPL = plScaled; prevPrice = ST;
+  }
+
+  $('breakevenLabel').textContent = breakevens.length
+    ? 'سربه‌سر: ' + breakevens.map(b => fmt(b)).join(' ، ')
+    : 'بدون نقطه سربه‌سر در بازه';
+
+  /* کارت شاخص‌ها */
+  const metrics = [
+    ['هزینه/دریافت خالص', fmt(net.cost * mult) + ' ریال', net.cost >= 0 ? 'neg' : 'pos'],
+    ['حداکثر سود (بازه)', fmt(maxProfit) + ' ریال', 'pos'],
+    ['حداکثر زیان (بازه)', fmt(maxLoss) + ' ریال', 'neg'],
+    ['Delta خالص', net.delta.toFixed(2), ''],
+    ['Gamma خالص', net.gamma.toFixed(3), ''],
+    ['Theta روزانه', net.theta.toFixed(2), ''],
+    ['Vega', net.vega.toFixed(2), ''],
+    ['نقطه سربه‌سر', breakevens.length ? fmt(breakevens[0]) : '—', '']
+  ];
+  $('metricsGrid').innerHTML = metrics.map(([k,v,cls]) =>
+    `<div class="metric"><small>${k}</small><b class="${cls}">${v}</b></div>`
+  ).join('');
+
+  /* رسم نمودار SVG */
+  renderPayoffChart(points, S, K, breakevens, minS, maxS);
+}
+
+function renderPayoffChart(points, S, K, breakevens, minS, maxS){
+  const W = 760, H = 340, pad = 46;
+  const plotW = W - pad * 2, plotH = H - pad * 2;
+  const maxAbs = Math.max(...points.map(p => Math.abs(p.pl)), 1);
+  const yMax = maxAbs * 1.15, yMin = -maxAbs * 1.15;
+
+  const xScale = st => pad + ((st - minS) / (maxS - minS)) * plotW;
+  const yScale = pl => pad + (1 - (pl - yMin) / (yMax - yMin)) * plotH;
+  const yZero = yScale(0);
+
+  const pathD = points.map((p, i) => `${i===0?'M':'L'} ${xScale(p.ST).toFixed(1)} ${yScale(p.pl).toFixed(1)}`).join(' ');
+  const areaD = pathD + ` L ${xScale(points[points.length-1].ST).toFixed(1)} ${yZero.toFixed(1)} L ${xScale(points[0].ST).toFixed(1)} ${yZero.toFixed(1)} Z`;
+
+  let grid = '';
+  for (let g=0; g<=4; g++){
+    const gy = pad + (plotH/4)*g;
+    grid += `<line x1="${pad}" y1="${gy}" x2="${W-pad}" y2="${gy}" stroke="rgba(20,48,77,.12)" stroke-dasharray="3 4"/>`;
+  }
+
+  const strikeX = xScale(K);
+  const spotX = xScale(S);
+
+  let beMarks = breakevens.map(b => {
+    const bx = xScale(b);
+    return `<line x1="${bx}" y1="${pad}" x2="${bx}" y2="${H-pad}" stroke="#0ea5e9" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <circle cx="${bx}" cy="${yZero}" r="4" fill="#0ea5e9"/>`;
+  }).join('');
+
+  $('payoffChartWrap').innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <clipPath id="aboveZero"><rect x="${pad}" y="${pad}" width="${plotW}" height="${yZero-pad}"/></clipPath>
+        <clipPath id="belowZero"><rect x="${pad}" y="${yZero}" width="${plotW}" height="${H-pad-yZero}"/></clipPath>
+      </defs>
+      ${grid}
+      <line x1="${pad}" y1="${yZero}" x2="${W-pad}" y2="${yZero}" stroke="#14304d" stroke-width="1.5"/>
+      <line x1="${strikeX}" y1="${pad}" x2="${strikeX}" y2="${H-pad}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <line x1="${spotX}" y1="${pad}" x2="${spotX}" y2="${H-pad}" stroke="#14b8a6" stroke-width="1.2" opacity=".7"/>
+      <path d="${areaD}" fill="rgba(20,184,166,.22)" clip-path="url(#aboveZero)"/>
+      <path d="${areaD}" fill="rgba(220,38,38,.18)" clip-path="url(#belowZero)"/>
+      <path d="${pathD}" fill="none" stroke="#14304d" stroke-width="2.6" stroke-linejoin="round"/>
+      ${beMarks}
+      <text x="${strikeX}" y="${pad-8}" text-anchor="middle" font-size="11" fill="#b45309" font-weight="700">K: ${fmt(K)}</text>
+      <text x="${spotX}" y="${H-12}" text-anchor="middle" font-size="11" fill="#0f766e" font-weight="700">S: ${fmt(S)}</text>
+    </svg>
+  `;
+}
+
+$('strategyButtons').querySelectorAll('.strat-btn').forEach(btn => {
+  btn.onclick = () => {
+    $('strategyButtons').querySelectorAll('.strat-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentStrategy = btn.dataset.strat;
+    recalc();
+  };
+});
+
+['spotInput','strikeInput','dteInput','ivInput','rateInput','multInput'].forEach(id => {
+  $(id).addEventListener('input', recalc);
+});
+
+recalc();
+</script>
+<script src="./theme.js"></script>
+<script src="./auth.js"></script>
+</body>
+</html>

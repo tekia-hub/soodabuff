@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مرکز هشدارها — سودا</title>
+<script src="config.js"></script>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-a:#8de2d8; --bg-b:#dbe7e9; --bg-c:#e8dfc9;
+  --ink:#14304d; --ink-soft:#425e78;
+  --teal:#14b8a6; --mint:#2dd4bf; --navy:#1b365d;
+  --glass-a:0.12; --glass-b:0.05;
+  --glass-blur:10px; --glass-sat:185%;
+  --shadow-soft:0 22px 48px -16px rgba(18,43,70,.16);
+  --pos:#0d9488; --neg:#dc2626;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  color:var(--ink); min-height:100vh; overflow-x:hidden;
+  background:
+    radial-gradient(900px 520px at 8% 8%, rgba(141,226,216,.85), transparent 60%),
+    radial-gradient(760px 460px at 92% 12%, rgba(168,216,255,.55), transparent 62%),
+    radial-gradient(700px 520px at 50% 88%, rgba(232,223,201,.85), transparent 65%),
+    linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 48%,var(--bg-c) 100%);
+  background-attachment:fixed;
+}
+.glass{
+  position:relative;
+  background:linear-gradient(135deg,rgba(255,255,255,calc(var(--glass-a) + .04)) 0%,rgba(235,246,248,var(--glass-b)) 48%,rgba(255,255,255,var(--glass-a)) 100%);
+  backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(105%);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(105%);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.85),inset 0 -1px 2px rgba(255,255,255,.35),inset 0 0 24px rgba(255,255,255,.14),var(--shadow-soft);
+  overflow:hidden;
+}
+.glass::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;
+  background:linear-gradient(125deg,rgba(255,138,101,.75) 0%,rgba(255,255,255,.95) 15%,rgba(77,208,225,.82) 34%,rgba(255,255,255,.45) 54%,rgba(100,181,246,.85) 76%,rgba(186,104,200,.65) 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3;
+}
+.glass::after{
+  content:"";position:absolute;inset:2px;border-radius:inherit;
+  background:radial-gradient(circle at 10% 8%, rgba(255,255,255,.68) 0%, transparent 22%),radial-gradient(circle at 90% 10%, rgba(255,255,255,.45) 0%, transparent 20%);
+  pointer-events:none;z-index:2;
+}
+.glass-content{position:relative;z-index:4}
+.wrap{width:min(1280px,95vw);margin-inline:auto}
+a{color:inherit}
+
+.nav-shell{position:sticky;top:12px;z-index:50;margin-top:12px}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 18px;border-radius:999px;}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.1rem;text-decoration:none;}
+.brand-mark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.45);box-shadow:inset 0 1px 1px rgba(255,255,255,.85),0 6px 14px -6px rgba(20,184,166,.45);overflow:hidden}
+.nav-links{display:flex;gap:20px;list-style:none;font-size:.92rem;font-weight:500;color:var(--ink-soft)}
+.nav-links a{text-decoration:none}
+.nav-links a.active{color:var(--ink);font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 18px;border-radius:999px;font-family:inherit;font-weight:700;font-size:.86rem;text-decoration:none;cursor:pointer;border:0;transition:.18s}
+.btn-primary{color:#fff;background:linear-gradient(135deg,#0f766e,#14b8a6 55%,#0ea5e9);box-shadow:0 10px 22px -10px rgba(15,118,110,.65),inset 0 1px 1px rgba(255,255,255,.45)}
+.btn-glass{color:var(--ink);background:rgba(255,255,255,.25);backdrop-filter:blur(8px);box-shadow:inset 0 1px 1px rgba(255,255,255,.8)}
+.btn-sm{padding:7px 14px;font-size:.8rem}
+
+.page-head{padding:28px 0 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.page-head h1{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;letter-spacing:-.02em}
+.page-head p{color:var(--ink-soft);font-size:.92rem;margin-top:6px}
+.kpi-row{display:flex;gap:10px;flex-wrap:wrap}
+.kpi{padding:10px 16px;border-radius:18px;min-width:130px}
+.kpi small{display:block;font-size:.72rem;color:var(--ink-soft)}
+.kpi b{font-size:1.05rem;font-weight:800}
+
+.layout{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start;padding-bottom:40px}
+.panel{border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.panel h2{font-size:1.05rem;font-weight:900}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.field input,.field select{
+  font-family:inherit;font-size:.88rem;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.8);
+  background:rgba(255,255,255,.45);color:var(--ink);outline:none;width:100%;
+}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.alerts-card{border-radius:28px;padding:18px 20px}
+.alerts-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.alert-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.26);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.7);
+}
+.alert-main{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sym-badge{font-weight:900;font-size:.92rem}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.74rem;font-weight:700}
+.pill-mkt{background:rgba(20,48,77,.12);color:var(--ink)}
+.pill-above{background:rgba(20,184,166,.2);color:#0f766e}
+.pill-below{background:rgba(220,38,38,.16);color:#b91c1c}
+.alert-actions{display:flex;align-items:center;gap:8px}
+.toggle-btn{
+  padding:5px 12px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;font-size:.76rem;font-weight:700;
+  background:rgba(20,184,166,.2);color:#0f766e;
+}
+.toggle-btn.off{background:rgba(100,116,139,.2);color:#475569}
+.del-btn{border:0;background:rgba(220,38,38,.14);color:#b91c1c;border-radius:10px;padding:6px 10px;cursor:pointer;font-weight:900}
+.empty{padding:30px;text-align:center;color:var(--ink-soft);font-weight:600}
+
+.toast{position:fixed;bottom:22px;right:22px;z-index:1200;padding:11px 18px;border-radius:16px;background:rgba(20,48,77,.92);color:#fff;font-size:.86rem;font-weight:600;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.footer{padding:20px 0 36px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.84rem;color:var(--ink-soft)}
+@media(max-width:960px){
+  .layout{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap nav-shell">
+  <nav class="glass navbar">
+    <a href="./index.html" class="brand">
+      <span class="brand-mark"><img src="./favicon.svg" alt="سودا" style="width:100%;height:100%;object-fit:contain;padding:2px;"></span>
+      <span>سودا</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="./index.html">خانه</a></li>
+      <li><a href="./dideban.html">دیده‌بان</a></li>
+      <li><a href="./options-lab.html">آزمایشگاه آپشن</a></li>
+      <li><a href="./alerts.html" class="active">هشدارها</a></li>
+    </ul>
+    <a href="./index.html#waitlist" class="btn btn-primary">شروع رایگان</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="page-head">
+    <div>
+      <h1>مرکز هشدارهای سودا</h1>
+      <p>مدیریت هشدارهای قیمتی ثبت‌شده و اتصال به ربات تلگرام</p>
+    </div>
+    <div class="kpi-row">
+      <div class="glass kpi"><small>کل هشدارها</small><b id="kpiTotal">۰</b></div>
+      <div class="glass kpi"><small>فعال</small><b id="kpiActive">۰</b></div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <!-- فرم افزودن + تست تلگرام -->
+    <aside style="display:flex;flex-direction:column;gap:18px;">
+      <section class="glass panel">
+        <div class="glass-content" style="display:flex;flex-direction:column;gap:12px;">
+          <h2>ثبت هشدار جدید</h2>
+          <div class="field-row">
+            <div class="field">
+              <label>بازار</label>
+              <select id="newMarket">
+                <option value="stock">سهام</option>
+                <option value="option">آپشن</option>
+                <option value="fund">صندوق</option>
+                <option value="commodity">کالا</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>شرط</label>
+              <select id="newCond">
+                <option value="above">بالاتر از</option>
+                <option value="below">پایین‌تر از</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>نماد</label>
+              <input id="newSymbol" type="text" placeholder="مثلاً فولاد یا ض-خودرو...">
+            </div>
+            <div class="field">
+              <label>قیمت هدف</label>
+              <input id="newThreshold" type="number" step="any" placeholder="مثلاً 8500">
+            </div>
+          </div>
+          <button class="btn btn-primary" id="addAlertBtn" type="button">افزودن هشدار</button>
+        </div>
+      </section>
+
+      <section class="glass panel">
+        <div class="glass-content" style="display:flex;flex-direction:column;gap:12px;">
+          <h2>اتصال به تلگرام</h2>
+          <p style="font-size:.8rem;color:var(--ink-soft);line-height:1.7;">
+            پس از استقرار Edge Function با نام <code>telegram-alert</code> در Supabase و تنظیم Secretهای ربات، از این بخش پیام تست بفرست.
+          </p>
+          <div class="field">
+            <label>متن پیام تست</label>
+            <input id="tgTestText" type="text" value="✅ تست اتصال ربات سودا">
+          </div>
+          <button class="btn btn-glass" id="tgTestBtn" type="button">ارسال تست به تلگرام</button>
+          <div id="tgResult" style="font-size:.78rem;color:var(--ink-soft);"></div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- لیست هشدارها -->
+    <section class="glass alerts-card">
+      <div class="glass-content">
+        <h2 style="font-size:1.05rem;font-weight:900;">هشدارهای ثبت‌شده شما</h2>
+        <div class="alerts-list" id="alertsList"></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div>© ۱۴۰۵ سودا — مرکز هشدارها (روز ۵)</div>
+    <div>هشدارها در Supabase (جدول alerts) ذخیره می‌شوند.</div>
+  </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const cfg = window.SOODA_CONFIG || {};
+const supabase = (cfg.supabaseUrl && cfg.supabaseAnonKey)
+  ? createClient(cfg.supabaseUrl, cfg.supabaseAnonKey)
+  : null;
+
+const clientId = (() => {
+  const k = 'sooda_client_id';
+  let v = localStorage.getItem(k);
+  if (!v) { v = 'c-' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem(k, v); }
+  return v;
+})();
+
+const $ = id => document.getElementById(id);
+const fmt = v => Number(v).toLocaleString('fa-IR');
+const MARKET_LABEL = { option:'آپشن', stock:'سهام', fund:'صندوق', commodity:'کالا' };
+
+let alerts = [];
+
+function showToast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._tm);
+  showToast._tm = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+
+async function loadAlerts(){
+  const localKey = 'sooda_alerts_' + clientId;
+  alerts = [];
+  try {
+    if (supabase) {
+      const { data, error } = await supabase.from('alerts').select('*').eq('client_id', clientId).order('created_at', {ascending:false});
+      if (!error && data) alerts = data;
+    }
+  } catch(e) {}
+  if (!alerts.length) {
+    try { alerts = JSON.parse(localStorage.getItem(localKey) || '[]'); } catch(e) {}
+  }
+  renderAlerts();
+}
+
+function renderAlerts(){
+  $('kpiTotal').textContent = fmt(alerts.length);
+  $('kpiActive').textContent = fmt(alerts.filter(a => a.active !== false).length);
+
+  const box = $('alertsList');
+  if (!alerts.length){
+    box.innerHTML = `<div class="empty">هنوز هشداری ثبت نکرده‌اید.</div>`;
+    return;
+  }
+
+  box.innerHTML = alerts.map((a, idx) => {
+    const active = a.active !== false;
+    return `<div class="alert-row" data-idx="${idx}">
+      <div class="alert-main">
+        <span class="sym-badge">${a.symbol}</span>
+        <span class="pill pill-mkt">${MARKET_LABEL[a.market] || a.market}</span>
+        <span class="pill ${a.condition==='above'?'pill-above':'pill-below'}">
+          ${a.condition === 'above' ? 'بالاتر از' : 'پایین‌تر از'} ${fmt(a.threshold)}
+        </span>
+      </div>
+      <div class="alert-actions">
+        <button class="toggle-btn ${active?'':'off'}" data-toggle="${idx}">${active?'فعال':'غیرفعال'}</button>
+        <button class="del-btn" data-del="${idx}" title="حذف">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  box.querySelectorAll('[data-toggle]').forEach(btn => {
+    btn.onclick = async () => {
+      if (window.soodaAuth && !window.soodaAuth.requireAuth({ reason: 'برای مدیریت هشدارها ابتدا وارد حساب شوید.' })) return;
+      const idx = Number(btn.dataset.toggle);
+      const a = alerts[idx];
+      const newVal = !(a.active !== false);
+      a.active = newVal;
+      try { localStorage.setItem('sooda_alerts_' + clientId, JSON.stringify(alerts)); } catch(e) {}
+      if (supabase && a.id){
+        try { await supabase.from('alerts').update({ active: newVal }).eq('id', a.id); } catch(e) {}
+      }
+      renderAlerts();
+      showToast(newVal ? 'هشدار فعال شد' : 'هشدار غیرفعال شد');
+    };
+  });
+
+  box.querySelectorAll('[data-del]').forEach(btn => {
+    btn.onclick = async () => {
+      const idx = Number(btn.dataset.del);
+      const a = alerts[idx];
+      alerts.splice(idx, 1);
+      try { localStorage.setItem('sooda_alerts_' + clientId, JSON.stringify(alerts)); } catch(e) {}
+      if (supabase && a && a.id){
+        try { await supabase.from('alerts').delete().eq('id', a.id); } catch(e) {}
+      }
+      renderAlerts();
+      showToast('هشدار حذف شد');
+    };
+  });
+}
+
+$('addAlertBtn').onclick = async () => {
+  if (window.soodaAuth && !window.soodaAuth.requireAuth({ reason: 'برای ثبت هشدار قیمتی، ابتدا وارد حساب سودا شوید یا ثبت‌نام کنید.' })) return;
+  const market = $('newMarket').value;
+  const symbol = ($('newSymbol').value || '').trim();
+  const condition = $('newCond').value;
+  const threshold = parseFloat($('newThreshold').value);
+  if (!symbol || isNaN(threshold)) { showToast('نماد و قیمت هدف را کامل وارد کن'); return; }
+
+  const item = { client_id: clientId, market, symbol, condition, threshold, active: true, created_at: new Date().toISOString() };
+  if (supabase) {
+    try {
+      const { data } = await supabase.from('alerts').insert({
+        client_id: clientId, market, symbol, condition, threshold, active: true
+      }).select();
+      if (data && data[0]) item.id = data[0].id;
+    } catch(e) {}
+  }
+  alerts.unshift(item);
+  try { localStorage.setItem('sooda_alerts_' + clientId, JSON.stringify(alerts)); } catch(e) {}
+  $('newSymbol').value = '';
+  $('newThreshold').value = '';
+  renderAlerts();
+  showToast('هشدار جدید اضافه شد');
+};
+
+$('tgTestBtn').onclick = async () => {
+  if (window.soodaAuth && !window.soodaAuth.requireAuth({ reason: 'برای تست تلگرام ابتدا وارد حساب شوید.' })) return;
+  const text = $('tgTestText').value || 'تست سودا';
+  const resEl = $('tgResult');
+  if (!cfg.supabaseUrl) { resEl.textContent = 'ابتدا Supabase را در config.js تنظیم کن.'; return; }
+  resEl.textContent = 'در حال ارسال...';
+  try {
+    const resp = await fetch(`${cfg.supabaseUrl}/functions/v1/telegram-alert`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': cfg.supabaseAnonKey,
+        'Authorization': `Bearer ${cfg.supabaseAnonKey}`
+      },
+      body: JSON.stringify({ text })
+    });
+    const data = await resp.json().catch(()=>({}));
+    if (resp.ok && data.ok !== false) {
+      resEl.textContent = '✅ پیام تست با موفقیت به تلگرام ارسال شد.';
+    } else {
+      resEl.textContent = '❌ خطا: ' + (data.error || data.description || resp.status);
+    }
+  } catch(err) {
+    resEl.textContent = '❌ خطای شبکه یا Edge Function مستقر نشده: ' + err.message;
+  }
+};
+
+loadAlerts();
+</script>
+<script src="./theme.js"></script>
+<script src="./auth.js"></script>
+</body>
+</html>

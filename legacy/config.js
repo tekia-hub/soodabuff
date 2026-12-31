@@ -1,0 +1,1 @@
+window.SOODA_CONFIG = { supabaseUrl: '', supabaseAnonKey: '' };
